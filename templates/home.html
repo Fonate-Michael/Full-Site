@@ -1,0 +1,188 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Legends Graphic - Creative Graphic Designer</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="{% url 'home' %}" class="logo-link">
+                    <span>AM</span>
+                </a>
+            </div>
+            <div class="nav-right">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    {% if request.user.is_authenticated %}
+                        {% if request.user.is_superuser %}
+                            <li><a href="{% url 'upload_image' %}" class="nav-link">Upload</a></li>
+                            <li><a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a></li>
+                        {% endif %}
+                        <li><a href="{% url 'logout' %}" class="nav-link">Logout</a></li>
+                    {% else %}
+                        <li><a href="{% url 'login' %}" class="nav-link">Login</a></li>
+                    {% endif %}
+                </ul>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="line">The Legend's</span>
+                <span class="line">Graphic</span>
+            </h1>
+            <p class="hero-subtitle">Creative Graphic Designer | Logos, Flyers, Banners & More</p>
+            <div class="hero-cta">
+                <button class="cta-button primary">View Portfolio</button>
+                <button class="cta-button secondary">Get In Touch</button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">About Me</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="about-intro">
+                        I'm a passionate graphic designer with over 8 years of experience creating
+                        visual identities that tell compelling stories and drive business success.
+                    </p>
+                    <p>
+                        My journey began with a simple love for art and has evolved into a
+                        comprehensive understanding of brand psychology, user experience, and
+                        cutting-edge design trends.
+                    </p>
+                </div>
+                <div class="about-image">
+                    <img src="{% static 'images/mac.png' %}" alt="Portrait of the designer">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Portfolio</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="portfolio-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="logos">Brand Identity</button>
+                <button class="filter-btn" data-filter="banners">Banners</button>
+                <button class="filter-btn" data-filter="flyers">Flyers</button>
+                <button class="filter-btn" data-filter="mockups">Mockups</button>
+                <button class="filter-btn" data-filter="bookcovers">Book Covers</button>
+            </div>
+
+            <div class="portfolio-scroll-container">
+                <div class="portfolio-grid">
+                    {% for item in images %}
+                    <div class="portfolio-item" data-category="{{ item.category }}" data-project="{{ forloop.counter }}">
+                        <div class="portfolio-image">
+                            {% if item.image %}
+                                <img src="{{ item.image.url }}" alt="{{ item.title|default:'Portfolio Image' }}">
+                            {% else %}
+                                <div class="missing-image">
+                                    <i class="fas fa-image"></i>
+                                    <p>Image missing</p>
+                                </div>
+                            {% endif %}
+                            <div class="portfolio-overlay">
+                                <div class="overlay-content">
+                                    <h3>{{ item.title }}</h3>
+                                    <p>{{ item.get_category_display }}</p>
+                                    <div class="view-icon"><i class="fas fa-expand-alt"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <p style="text-align:center;color:#6b7280">No images yet. Use the Upload link to add your first portfolio item.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Let's Work Together</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="whatsapp-contact">
+                <div class="whatsapp-card">
+                    <div class="whatsapp-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>Ready to start your project?</h3>
+                    <p>Let's discuss your design needs and bring your vision to life</p>
+                    <a href="https://wa.me/672099832?text=Hi%20Donald%20Legend!%20I'm%20interested%20in%20your%20design%20services" class="whatsapp-btn" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>Message on WhatsApp</span>
+                    </a>
+                    <div class="contact-info-simple">
+                        <p><i class="fas fa-phone"></i> +237 6 72 09 98 32</p>
+                        <p><i class="fas fa-clock"></i> Available 9 AM - 6 PM EST</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Modal -->
+    <div class="image-modal" id="imageModal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="modalImage">
+        <div id="modalCaption" class="modal-caption"></div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="{% static 'script.js' %}"></script>
+</body>
+</html>

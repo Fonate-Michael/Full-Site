@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forbidden (403)</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span>AM</span>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="/" class="nav-link">Home</a></li>
+        <li><a href="{% url 'logout' %}" class="nav-link">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="contact" style="padding-top: 120px;">
+    <div class="container" style="max-width:700px; text-align:center;">
+      <div class="section-header">
+        <h2 class="section-title">403 - Forbidden</h2>
+        <div class="section-line"></div>
+      </div>
+      <p style="color:#6b7280; margin-bottom: 20px;">You are signed in but do not have permission to access the upload page.</p>
+      <a href="/" class="cta-button secondary">Go back home</a>
+    </div>
+  </section>
+</body>
+</html>

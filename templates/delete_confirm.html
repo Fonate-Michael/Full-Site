@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Image - The Legends Graphic</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar" class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>The Legends Graphic</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="{% url 'home' %}" class="nav-link">Home</a></li>
+                <li><a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a></li>
+                <li><a href="{% url 'upload_image' %}" class="nav-link">Upload</a></li>
+                <li><a href="/accounts/logout/" class="nav-link">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Delete Confirmation Section -->
+    <section class="delete-section">
+        <div class="container">
+            <div class="delete-card">
+                <h2>Delete Image</h2>
+                <div class="delete-content">
+                    <div class="image-preview">
+                        {% if image.image %}
+                            <img src="{{ image.image.url }}" alt="{{ image.title }}" />
+                        {% else %}
+                            <div class="missing-image">
+                                <i class="fas fa-image"></i>
+                                <p>Image file missing</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="image-details">
+                        <h3>{{ image.title }}</h3>
+                        <p><strong>Category:</strong> {{ image.get_category_display }}</p>
+                        <p><strong>Uploaded:</strong> {{ image.created_at|date:"M d, Y" }}</p>
+                    </div>
+                </div>
+
+                <div class="delete-warning">
+                    <p><strong>Warning:</strong> This action cannot be undone. The image will be permanently deleted from your portfolio.</p>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="delete-actions">
+                        <a href="{% url 'dashboard' %}" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-danger">Delete Image</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; {% now "Y" %} The Legends Graphic. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'script.js' %}"></script>
+</body>
+</html>

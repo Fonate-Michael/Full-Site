@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span>AM</span>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="/" class="nav-link">Home</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="contact" style="padding-top: 120px;">
+    <div class="container" style="max-width:600px;">
+      <div class="section-header">
+        <h2 class="section-title">Sign In</h2>
+        <div class="section-line"></div>
+      </div>
+
+      {% if form.errors %}
+        <div style="color:#b91c1c; margin-bottom: 1rem;">Your username and password didn't match. Please try again.</div>
+      {% endif %}
+
+      <div class="contact-form">
+        <form method="post" action="{% url 'login' %}">
+          {% csrf_token %}
+          <div class="form-group">
+            {{ form.username.label_tag }}
+            {{ form.username }}
+          </div>
+          <div class="form-group">
+            {{ form.password.label_tag }}
+            {{ form.password }}
+          </div>
+          {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+          {% endif %}
+          <button type="submit" class="submit-btn">Login</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
